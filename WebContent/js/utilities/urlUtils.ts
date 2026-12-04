@@ -13,6 +13,10 @@ export function encodeURLComponent(URL: string) {
     return encodeURIComponent(URL);
 }
 
+export function encodeURLPath(path: string) {
+    return path.split('/').map(encodeURIComponent).join('/');
+}
+
 function atlasAction(endpoint: string, content, fetchParams) {
     return fetch(`https://${global.location.host}/ibmzosmf/api/v1/zosmf/${endpoint}`, { ...fetchParams, ...content });
 }
